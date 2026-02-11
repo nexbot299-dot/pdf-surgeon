@@ -33,7 +33,7 @@ export default function LoginPage() {
           password,
         });
         if (error) throw error;
-        router.push("/");
+        router.push("/app");
         router.refresh();
       }
     } catch (err) {

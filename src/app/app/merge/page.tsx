@@ -60,7 +60,7 @@ export default function MergePage() {
       );
       const merged = await mergePDFs(pdfBuffers);
 
-      const blob = new Blob([merged], { type: "application/pdf" });
+      const blob = new Blob([merged as BlobPart], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;

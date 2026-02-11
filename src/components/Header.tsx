@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FileText, Layers, Edit3, Image, LogOut, User } from "lucide-react";
+import { FileText, Layers, Edit3, Image, LogOut, User, FormInput } from "lucide-react";
 import { createClient } from "@/lib/supabase";
 import { useEffect, useState } from "react";
 
 const navItems = [
-  { href: "/merge", label: "Merge PDFs", icon: Layers },
-  { href: "/edit", label: "Edit Pages", icon: Edit3 },
-  { href: "/convert", label: "Images to PDF", icon: Image },
+  { href: "/app/merge", label: "Merge PDFs", icon: Layers },
+  { href: "/app/edit", label: "Edit Pages", icon: Edit3 },
+  { href: "/app/convert", label: "Images to PDF", icon: Image },
+  { href: "/app/fill-form", label: "Fill Form", icon: FormInput },
 ];
 
 export default function Header() {
@@ -28,14 +29,14 @@ export default function Header() {
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    router.push("/login");
+    router.push("/");
   };
 
   return (
     <header className="border-b border-[var(--border)] bg-[var(--card)]">
       <div className="max-w-6xl mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold">
+          <Link href="/app" className="flex items-center gap-2 text-xl font-bold">
             <FileText className="w-6 h-6 text-[var(--primary)]" />
             PDF Surgeon
           </Link>

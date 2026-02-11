@@ -93,7 +93,7 @@ export default function EditPage() {
       const newOrder = pages.map((p) => p.index);
       const result = await reorderPDFPages(buffer, newOrder);
 
-      const blob = new Blob([result], { type: "application/pdf" });
+      const blob = new Blob([result as BlobPart], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
